@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.performance.qa</groupId>
+  <artifactId>blazedemo-jmeter</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>BlazeDemo JMeter performance tests</name>
+  <description>Testes de carga e performance com Apache JMeter (layout Maven + src/test/jmeter).</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jmeter.threads>10</jmeter.threads>
+    <jmeter.rampup>30</jmeter.rampup>
+    <jmeter.durationSec>60</jmeter.durationSec>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>com.lazerycode.jmeter</groupId>
+        <artifactId>jmeter-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <id>configuration</id>
+            <goals>
+              <goal>configure</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>jmeter-tests</id>
+            <goals>
+              <goal>jmeter</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>jmeter-check-results</id>
+            <goals>
+              <goal>results</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <propertiesUser>
+            <threads>${jmeter.threads}</threads>
+            <rampup>${jmeter.rampup}</rampup>
+            <durationSec>${jmeter.durationSec}</durationSec>
+          </propertiesUser>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>load-test</id>
+      <properties>
+        <jmeter.threads>40</jmeter.threads>
+        <jmeter.rampup>120</jmeter.rampup>
+        <jmeter.durationSec>300</jmeter.durationSec>
+      </properties>
+    </profile>
+  </profiles>
+</project>
